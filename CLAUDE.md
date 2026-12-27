@@ -27,7 +27,7 @@ When I say this, or something like it, do all of it without asking:
 | Apps | `app-`, `poc-app-` |
 | Frameworks and engines | `poc-fmwk-` |
 
-**Always left off:** websites and web projects (`poc-web-` and any site that is online), because listing them could invite attacks; dotfiles; docs and notes; utilities; skills; archives.
+**Always left off:** websites and web projects (`poc-web-` and any site that is online); dotfiles; docs and notes; utilities; skills; archives.
 
 - What a project is counts for more than its name. If a new one has a name that puts it on the page but is a website or a web service, add it to `LEAVE_OUT` in `scripts/build.py`.
 - A name that fits no group is left off. If it looks like a simulation, a game, an app or an engine, ask me which group it belongs in.
