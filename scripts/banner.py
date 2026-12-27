@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Make the moving pictures in motion/ from finished videos (needs ffmpeg and Pillow).
+"""Make the moving banner in banner/ from finished videos (needs ffmpeg and Pillow).
 
-    python3 scripts/motion.py FONT_FOLDER [hero|tiles]
+    python3 scripts/banner.py FONT_FOLDER
 
 FONT_FOLDER holds schibsted-grotesk-latin-{600,900}-normal.woff, from @fontsource/schibsted-grotesk.
 """
@@ -10,8 +10,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-FONTS, WHAT = Path(sys.argv[1]), sys.argv[2:] or ["hero", "tiles"]
-OUT = Path(__file__).resolve().parent.parent / "motion"
+FONTS = Path(sys.argv[1])
+OUT = Path(__file__).resolve().parent.parent / "banner"
 V, R, FPS = Path.home() / "Videos", Path.home() / "repos/mikedelafuente", 12
 INK, CREAM, RED, BLUE, YELLOW, PLY, WHITE = "#161616", "#f3ead9", "#cf3319", "#1f5fa8", "#f3b51b", "#dcb588", "#f7f7f4"
 # name: file, start in seconds, part of the frame to use (w:h:x:y)
@@ -74,12 +74,5 @@ def save(name, fs, q):
     p = OUT / f"{name}.webp"; fs[0].save(p, save_all=True, append_images=fs[1:], duration=round(1000 / FPS), loop=0, quality=q, method=4)
     print(p.name, p.stat().st_size // 1024, "KB")
 
-def tile(name):  # the end fades into the beginning, so the loop has no jump
-    n, x = 42, 8; fs = frames(name, 560, 350, n + x)
-    fs = [Image.blend(fs[n + i], fs[i], (i + 1) / (x + 1)) for i in range(x)] + fs[x:n]
-    save(name, fs, 52); fs[n // 2].save(OUT / f"{name}-still.jpg", quality=86)
-
 OUT.mkdir(exist_ok=True)
-if "hero" in WHAT: hero()
-if "tiles" in WHAT:
-    with ThreadPoolExecutor(3) as x: list(x.map(tile, CLIP))
+hero()
