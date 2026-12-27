@@ -14,7 +14,8 @@ USER = "mikedelafuente"
 CLONES, OUT = Path(sys.argv[1]).expanduser(), Path(__file__).resolve().parent.parent
 GROUPS = [("Simulations", ("poc-sim-",)), ("Machine learning", ("poc-ml-",)), ("Games", ("poc-game-jam-", "poc-game-", "brickbreak", "template-bevy")),
           ("Apps", ("app-", "poc-app-")), ("Frameworks and engines", ("poc-fmwk-",))]
-SKIP = re.compile("stoa|^" + USER + "$")
+# Only repos whose names start with one of the prefixes above are shown. To hide one that would be, name it here.
+LEAVE_OUT = {USER}
 SAY = {
  "poc-sim-x4": "The wild coast: what would people build if nobody told them how?", "poc-sim-x3": "Terrarium Heights: a miniature city of cars and people on a tabletop",
  "poc-sim-x2": "Robot hands: robot arms playing Jenga and passing a ball", "poc-sim-x1": "Goldfish: a fish, a glass bowl and a drop of ink",
@@ -52,7 +53,7 @@ def thumb(name):
 def last(name):
     try: return run("git", "-C", str(CLONES / name), "log", "-1", "--format=%as", "--invert-grep", "--grep=add a screenshot to the README")[:7]
     except subprocess.CalledProcessError: return ""
-repos = [r for r in json.loads(run("gh", "repo", "list", USER, "--limit", "1000", "--json", "name,description,primaryLanguage,isFork")) if not SKIP.search(r["name"])]
+repos = [r for r in json.loads(run("gh", "repo", "list", USER, "--limit", "1000", "--json", "name,description,primaryLanguage,isFork")) if r["name"] not in LEAVE_OUT]
 for old in (OUT / "shots").glob("*.jpg"): old.unlink()
 groups = {g: [] for g, _ in GROUPS}; left_out = []
 for r in repos:
@@ -99,5 +100,8 @@ md += ["<sub>People in these worlds move like real ones, thanks to the [CMU Grap
        "[100STYLE](https://www.ianxmason.com/100style/) by Ian Mason, Sebastian Starke and Taku Komura ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed).</sub>", ""]
 (OUT / "README.md").write_text("\n".join(md), encoding="utf-8")
 print(sum(map(len, groups.values())), "projects,", sum(bool(p["pic"]) for v in groups.values() for p in v), "with pictures")
-print("no text:", [p["n"] for v in groups.values() for p in v if not p["say"]])
 print("not on the page:", left_out)
+shown = [p for v in groups.values() for p in v]
+print("using the GitHub description (no line in SAY):", [p["n"] for p in shown if p["n"] not in SAY])
+print("no picture:", [p["n"] for p in shown if not p["pic"]])
+print("in SAY or FEATURED but not on the page:", sorted((set(SAY) | {f[1] for f in FEATURED}) - {p["n"] for p in shown}))
