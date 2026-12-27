@@ -13,8 +13,7 @@ from PIL import Image
 USER = "mikedelafuente"
 CLONES, OUT = Path(sys.argv[1]).expanduser(), Path(__file__).resolve().parent.parent
 GROUPS = [("Simulations", ("poc-sim-",)), ("Machine learning", ("poc-ml-",)), ("Games", ("poc-game-jam-", "poc-game-", "brickbreak", "template-bevy")),
-          ("Apps", ("app-", "poc-app-")), ("Frameworks and engines", ("poc-fmwk-",)),
-          ("Websites", ("weekendproject-app", "delamoon", "mixtherbs")), ("Web projects", ("poc-web-",))]
+          ("Apps", ("app-", "poc-app-")), ("Frameworks and engines", ("poc-fmwk-",))]
 SKIP = re.compile("stoa|^" + USER + "$")
 SAY = {
  "poc-sim-x4": "The wild coast: what would people build if nobody told them how?", "poc-sim-x3": "Terrarium Heights: a miniature city of cars and people on a tabletop",
@@ -29,12 +28,7 @@ SAY = {
  "template-bevy-3d-starter": "A starter for 3D Bevy games", "brickbreak": "A neon brick breaker that moves with the music", "app-snapnote": "Photos of sheet music in, MIDI out",
  "app-fieldbook": "A fast markdown editor for platform notes and diagrams", "poc-app-mentat": "Turns \"I want to learn X\" into a folder of small steps", "poc-app-streamcast": "Stream, record and clip from one app (planning)",
  "poc-fmwk-oberdare": "A small PHP web framework, built to learn how one works", "poc-fmwk-renderful": "UI rendering in Rust, from the pixels up", "poc-fmwk-vok-audio": "Vok: a real-time procedural audio engine",
- "weekendproject-app": "The shelf where I keep my experiments", "delamoon-dot-com": "The dela Moon site", "mixtherbs": "A site for ayurvedic formulas",
- "poc-web-drip-complex": "Ordering for quick-service restaurants, in .NET", "poc-web-csharp-drip": "An earlier point of sale for small businesses", "poc-web-tend": "A point of sale in C#", "poc-web-go-tend": "Tend: a point of sale for quick-service shops, in Go",
- "poc-web-trellis": "A restaurant ordering platform in Go", "poc-web-waymark": "An access ledger for organizations", "poc-web-tazi": "Sign in and save short text entries, with Go and HTMX", "poc-web-yap": "Yet Another Project: a Go API",
- "poc-web-learn-laravel": "Learning PHP on the way to Laravel", "poc-web-learning-go": "Learning Go with HTMX", "poc-web-laravel-blacktop": "Blacktop: taking payments should be child's play", "poc-web-vibemail": "A Flask app with logins",
- "poc-web-go-sample-bookstore": "A sample bookstore in Go", "poc-web-nexa": "A web backend in C#", "poc-web-use-kiro-dev": "Trying out kiro.dev with a kanban board", "poc-web-shed-jewel": "Shed jewel: the first try, in Remix",
- "poc-web-shed-jewel-web": "Shed jewel: on-call schedules for small teams",}
+}
 def run(*a): return subprocess.run(a, capture_output=True, text=True, check=True).stdout
 def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
 def picture(name):
@@ -59,12 +53,13 @@ def last(name):
     try: return run("git", "-C", str(CLONES / name), "log", "-1", "--format=%as", "--invert-grep", "--grep=add a screenshot to the README")[:7]
     except subprocess.CalledProcessError: return ""
 repos = [r for r in json.loads(run("gh", "repo", "list", USER, "--limit", "1000", "--json", "name,description,primaryLanguage,isFork")) if not SKIP.search(r["name"])]
+for old in (OUT / "shots").glob("*.jpg"): old.unlink()
 groups = {g: [] for g, _ in GROUPS}; left_out = []
 for r in repos:
     n = r["name"]; g = next((g for g, pre in GROUPS if any(n.startswith(p) for p in pre)), None)
     if not g: left_out.append(n); continue  # fits no group: not on the page
     groups[g].append({"n": n, "say": (SAY.get(n) or (r["description"] or "").strip()) + (" (fork)" if r["isFork"] else ""), "lang": (r["primaryLanguage"] or {}).get("name", ""), "when": last(n), "pic": None if r["isFork"] else thumb(n)})
-md = ["# Hi, I'm Dela", "", "I make simulations, games, machine learning experiments and web apps. The best of them are at [weekendproject.app](https://weekendproject.app).", "",
+md = ["# Hi, I'm Dela", "", "I make simulations, games, machine learning experiments and apps. The best of them are at [weekendproject.app](https://weekendproject.app).", "",
       "My projects are below, newest first in each group. Most of the repos are private, so their links open only for me.", "",
       " · ".join(f"[{g}](#{g.lower().replace(' ', '-')}) ({len(v)})" for g, v in groups.items() if v), ""]
 for g, v in groups.items():

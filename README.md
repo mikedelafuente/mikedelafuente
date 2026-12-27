@@ -1,10 +1,10 @@
 # Hi, I'm Dela
 
-I make simulations, games, machine learning experiments and web apps. The best of them are at [weekendproject.app](https://weekendproject.app).
+I make simulations, games, machine learning experiments and apps. The best of them are at [weekendproject.app](https://weekendproject.app).
 
 My projects are below, newest first in each group. Most of the repos are private, so their links open only for me.
 
-[Simulations](#simulations) (8) · [Machine learning](#machine-learning) (4) · [Games](#games) (28) · [Apps](#apps) (5) · [Frameworks and engines](#frameworks-and-engines) (3) · [Websites](#websites) (3) · [Web projects](#web-projects) (21)
+[Simulations](#simulations) (8) · [Machine learning](#machine-learning) (4) · [Games](#games) (28) · [Apps](#apps) (5) · [Frameworks and engines](#frameworks-and-engines) (3)
 
 ## Simulations
 
@@ -115,49 +115,3 @@ My projects are below, newest first in each group. Most of the repos are private
 <td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-fmwk-oberdare"><img src="shots/poc-fmwk-oberdare.jpg" width="100%" alt="poc-fmwk-oberdare"></a><br><b><a href="https://github.com/mikedelafuente/poc-fmwk-oberdare">poc-fmwk-oberdare</a></b><br>A small PHP web framework, built to learn how one works<br><sub>PHP · 2025-12</sub></td>
 </tr>
 </table>
-
-## Websites
-
-<table>
-<tr>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/weekendproject-app"><img src="shots/weekendproject-app.jpg" width="100%" alt="weekendproject-app"></a><br><b><a href="https://github.com/mikedelafuente/weekendproject-app">weekendproject-app</a></b><br>The shelf where I keep my experiments<br><sub>Astro · 2026-12</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/mixtherbs"><img src="shots/mixtherbs.jpg" width="100%" alt="mixtherbs"></a><br><b><a href="https://github.com/mikedelafuente/mixtherbs">mixtherbs</a></b><br>A site for ayurvedic formulas<br><sub>HTML · 2024-12</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/delamoon-dot-com"><img src="shots/delamoon-dot-com.jpg" width="100%" alt="delamoon-dot-com"></a><br><b><a href="https://github.com/mikedelafuente/delamoon-dot-com">delamoon-dot-com</a></b><br>The dela Moon site<br><sub>HTML · 2024-02</sub></td>
-</tr>
-</table>
-
-## Web projects
-
-<table>
-<tr>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-web-waymark"><img src="shots/poc-web-waymark.jpg" width="100%" alt="poc-web-waymark"></a><br><b><a href="https://github.com/mikedelafuente/poc-web-waymark">poc-web-waymark</a></b><br>An access ledger for organizations<br><sub>Go · 2026-10</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-web-tazi"><img src="shots/poc-web-tazi.jpg" width="100%" alt="poc-web-tazi"></a><br><b><a href="https://github.com/mikedelafuente/poc-web-tazi">poc-web-tazi</a></b><br>Sign in and save short text entries, with Go and HTMX<br><sub>Go · 2026-10</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-web-learn-laravel"><img src="shots/poc-web-learn-laravel.jpg" width="100%" alt="poc-web-learn-laravel"></a><br><b><a href="https://github.com/mikedelafuente/poc-web-learn-laravel">poc-web-learn-laravel</a></b><br>Learning PHP on the way to Laravel<br><sub>PHP · 2026-08</sub></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-web-learning-go"><img src="shots/poc-web-learning-go.jpg" width="100%" alt="poc-web-learning-go"></a><br><b><a href="https://github.com/mikedelafuente/poc-web-learning-go">poc-web-learning-go</a></b><br>Learning Go with HTMX<br><sub>Go · 2026-01</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-web-use-kiro-dev"><img src="shots/poc-web-use-kiro-dev.jpg" width="100%" alt="poc-web-use-kiro-dev"></a><br><b><a href="https://github.com/mikedelafuente/poc-web-use-kiro-dev">poc-web-use-kiro-dev</a></b><br>Trying out kiro.dev with a kanban board<br><sub>TypeScript · 2025-08</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-web-go-tend"><img src="shots/poc-web-go-tend.jpg" width="100%" alt="poc-web-go-tend"></a><br><b><a href="https://github.com/mikedelafuente/poc-web-go-tend">poc-web-go-tend</a></b><br>Tend: a point of sale for quick-service shops, in Go<br><sub>Go · 2025-07</sub></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-web-vibemail"><img src="shots/poc-web-vibemail.jpg" width="100%" alt="poc-web-vibemail"></a><br><b><a href="https://github.com/mikedelafuente/poc-web-vibemail">poc-web-vibemail</a></b><br>A Flask app with logins<br><sub>Python · 2025-04</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-web-laravel-blacktop"><img src="shots/poc-web-laravel-blacktop.jpg" width="100%" alt="poc-web-laravel-blacktop"></a><br><b><a href="https://github.com/mikedelafuente/poc-web-laravel-blacktop">poc-web-laravel-blacktop</a></b><br>Blacktop: taking payments should be child's play<br><sub>PHP · 2024-05</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-web-tome"><img src="shots/poc-web-tome.jpg" width="100%" alt="poc-web-tome"></a><br><b><a href="https://github.com/mikedelafuente/poc-web-tome">poc-web-tome</a></b><br>A sample library system using DDD and Event Sourcing<br><sub>C# · 2023-10</sub></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-web-shed-jewel-web"><img src="shots/poc-web-shed-jewel-web.jpg" width="100%" alt="poc-web-shed-jewel-web"></a><br><b><a href="https://github.com/mikedelafuente/poc-web-shed-jewel-web">poc-web-shed-jewel-web</a></b><br>Shed jewel: on-call schedules for small teams<br><sub>TypeScript · 2023-10</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-web-shed-jewel"><img src="shots/poc-web-shed-jewel.jpg" width="100%" alt="poc-web-shed-jewel"></a><br><b><a href="https://github.com/mikedelafuente/poc-web-shed-jewel">poc-web-shed-jewel</a></b><br>Shed jewel: the first try, in Remix<br><sub>TypeScript · 2023-02</sub></td>
-<td width="33%"></td>
-</tr>
-</table>
-
-- [poc-web-trellis](https://github.com/mikedelafuente/poc-web-trellis): A restaurant ordering platform in Go <sub>Go · 2026-10</sub>
-- [poc-web-go-sample-bookstore](https://github.com/mikedelafuente/poc-web-go-sample-bookstore): A sample bookstore in Go <sub>Go · 2026-09</sub>
-- [poc-web-yap](https://github.com/mikedelafuente/poc-web-yap): Yet Another Project: a Go API <sub>Go · 2026-08</sub>
-- [poc-web-shelf](https://github.com/mikedelafuente/poc-web-shelf): Open-source cloud ILS for small public libraries <sub>Go · 2026-06</sub>
-- [poc-web-drip-complex](https://github.com/mikedelafuente/poc-web-drip-complex): Ordering for quick-service restaurants, in .NET <sub>C# · 2026-03</sub>
-- [poc-web-csharp-drip](https://github.com/mikedelafuente/poc-web-csharp-drip): An earlier point of sale for small businesses <sub>C# · 2025-10</sub>
-- [poc-web-tend](https://github.com/mikedelafuente/poc-web-tend): A point of sale in C# <sub>C# · 2025-06</sub>
-- [poc-web-nexa](https://github.com/mikedelafuente/poc-web-nexa): A web backend in C# <sub>C# · 2023-09</sub>
-- [poc-web-shed-jewel-api](https://github.com/mikedelafuente/poc-web-shed-jewel-api): Companion backend to shed-jewel-web, an on-call rotation scheduling system <sub>TypeScript · 2023-02</sub>
-- [poc-web-shed-jewel-platform](https://github.com/mikedelafuente/poc-web-shed-jewel-platform): Allows for ShedJewel to be built and run in a single docker container <sub>FreeMarker · 2023-01</sub>
