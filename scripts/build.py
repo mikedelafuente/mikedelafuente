@@ -14,7 +14,7 @@ USER = "mikedelafuente"
 CLONES, OUT = Path(sys.argv[1]).expanduser(), Path(__file__).resolve().parent.parent
 GROUPS = [("Simulations", ("poc-sim-",)), ("Machine learning", ("poc-ml-",)), ("Games", ("poc-game-jam-", "poc-game-", "brickbreak", "template-bevy")),
           ("Apps", ("app-", "poc-app-")), ("Frameworks and engines", ("poc-fmwk-",)),
-          ("Websites", ("weekendproject-app", "delamoon", "mixtherbs")), ("Web projects", ("poc-web-",)), ("Dotfiles", ("dotfiles-",)), ("Everything else", ("",))]
+          ("Websites", ("weekendproject-app", "delamoon", "mixtherbs")), ("Web projects", ("poc-web-",))]
 SKIP = re.compile("stoa|^" + USER + "$")
 SAY = {
  "poc-sim-x4": "The wild coast: what would people build if nobody told them how?", "poc-sim-x3": "Terrarium Heights: a miniature city of cars and people on a tabletop",
@@ -34,9 +34,7 @@ SAY = {
  "poc-web-trellis": "A restaurant ordering platform in Go", "poc-web-waymark": "An access ledger for organizations", "poc-web-tazi": "Sign in and save short text entries, with Go and HTMX", "poc-web-yap": "Yet Another Project: a Go API",
  "poc-web-learn-laravel": "Learning PHP on the way to Laravel", "poc-web-learning-go": "Learning Go with HTMX", "poc-web-laravel-blacktop": "Blacktop: taking payments should be child's play", "poc-web-vibemail": "A Flask app with logins",
  "poc-web-go-sample-bookstore": "A sample bookstore in Go", "poc-web-nexa": "A web backend in C#", "poc-web-use-kiro-dev": "Trying out kiro.dev with a kanban board", "poc-web-shed-jewel": "Shed jewel: the first try, in Remix",
- "poc-web-shed-jewel-web": "Shed jewel: on-call schedules for small teams", "docs-notes": "Notes", "docs-sample-engineering-handbook": "A sample engineering handbook", "util-csv2postgres": "Imports CSV files into PostgreSQL",
- "pihole-list": "Block lists for Pi-hole", "archive": "Old projects, kept in one place",
-}
+ "poc-web-shed-jewel-web": "Shed jewel: on-call schedules for small teams",}
 def run(*a): return subprocess.run(a, capture_output=True, text=True, check=True).stdout
 def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
 def picture(name):
@@ -61,12 +59,13 @@ def last(name):
     try: return run("git", "-C", str(CLONES / name), "log", "-1", "--format=%as", "--invert-grep", "--grep=add a screenshot to the README")[:7]
     except subprocess.CalledProcessError: return ""
 repos = [r for r in json.loads(run("gh", "repo", "list", USER, "--limit", "1000", "--json", "name,description,primaryLanguage,isFork")) if not SKIP.search(r["name"])]
-groups = {g: [] for g, _ in GROUPS}
+groups = {g: [] for g, _ in GROUPS}; left_out = []
 for r in repos:
-    n = r["name"]; g = next(g for g, pre in GROUPS if any(n.startswith(p) for p in pre))
+    n = r["name"]; g = next((g for g, pre in GROUPS if any(n.startswith(p) for p in pre)), None)
+    if not g: left_out.append(n); continue  # fits no group: not on the page
     groups[g].append({"n": n, "say": (SAY.get(n) or (r["description"] or "").strip()) + (" (fork)" if r["isFork"] else ""), "lang": (r["primaryLanguage"] or {}).get("name", ""), "when": last(n), "pic": None if r["isFork"] else thumb(n)})
 md = ["# Hi, I'm Dela", "", "I make simulations, games, machine learning experiments and web apps. The best of them are at [weekendproject.app](https://weekendproject.app).", "",
-      "All my projects are below, newest first in each group. Most of the repos are private, so their links open only for me.", "",
+      "My projects are below, newest first in each group. Most of the repos are private, so their links open only for me.", "",
       " · ".join(f"[{g}](#{g.lower().replace(' ', '-')}) ({len(v)})" for g, v in groups.items() if v), ""]
 for g, v in groups.items():
     if not v: continue
@@ -85,5 +84,6 @@ for g, v in groups.items():
     if rest:
         md += [f"- [{p['n']}](https://github.com/{USER}/{p['n']}){': ' + p['say'] if p['say'] else ''} <sub>{' · '.join(x for x in (p['lang'], p['when']) if x)}</sub>" for p in rest] + [""]
 (OUT / "README.md").write_text("\n".join(md), encoding="utf-8")
-print(len(repos), "projects,", sum(bool(p["pic"]) for v in groups.values() for p in v), "with pictures")
+print(sum(map(len, groups.values())), "projects,", sum(bool(p["pic"]) for v in groups.values() for p in v), "with pictures")
 print("no text:", [p["n"] for v in groups.values() for p in v if not p["say"]])
+print("not on the page:", left_out)

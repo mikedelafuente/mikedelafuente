@@ -2,9 +2,9 @@
 
 I make simulations, games, machine learning experiments and web apps. The best of them are at [weekendproject.app](https://weekendproject.app).
 
-All my projects are below, newest first in each group. Most of the repos are private, so their links open only for me.
+My projects are below, newest first in each group. Most of the repos are private, so their links open only for me.
 
-[Simulations](#simulations) (8) · [Machine learning](#machine-learning) (4) · [Games](#games) (28) · [Apps](#apps) (5) · [Frameworks and engines](#frameworks-and-engines) (3) · [Websites](#websites) (3) · [Web projects](#web-projects) (21) · [Dotfiles](#dotfiles) (4) · [Everything else](#everything-else) (8)
+[Simulations](#simulations) (8) · [Machine learning](#machine-learning) (4) · [Games](#games) (28) · [Apps](#apps) (5) · [Frameworks and engines](#frameworks-and-engines) (3) · [Websites](#websites) (3) · [Web projects](#web-projects) (21)
 
 ## Simulations
 
@@ -161,21 +161,3 @@ All my projects are below, newest first in each group. Most of the repos are pri
 - [poc-web-nexa](https://github.com/mikedelafuente/poc-web-nexa): A web backend in C# <sub>C# · 2023-09</sub>
 - [poc-web-shed-jewel-api](https://github.com/mikedelafuente/poc-web-shed-jewel-api): Companion backend to shed-jewel-web, an on-call rotation scheduling system <sub>TypeScript · 2023-02</sub>
 - [poc-web-shed-jewel-platform](https://github.com/mikedelafuente/poc-web-shed-jewel-platform): Allows for ShedJewel to be built and run in a single docker container <sub>FreeMarker · 2023-01</sub>
-
-## Dotfiles
-
-- [dotfiles-linux](https://github.com/mikedelafuente/dotfiles-linux): dotfiles for Arch and Ubuntu <sub>Shell · 2026-12</sub>
-- [dotfiles-mac-os](https://github.com/mikedelafuente/dotfiles-mac-os): New dev machine? Start here <sub>Shell · 2026-01</sub>
-- [dotfiles-fedora](https://github.com/mikedelafuente/dotfiles-fedora): dotfiles for Fedora <sub>Shell · 2025-11</sub>
-- [dotfiles-pop-os](https://github.com/mikedelafuente/dotfiles-pop-os): dotfiles for Pop!_OS <sub>Shell · 2025-11</sub>
-
-## Everything else
-
-- [docs-ml-engineering](https://github.com/mikedelafuente/docs-ml-engineering): Machine Learning Engineering Guides and Tools (fork) <sub>Python · 2026-12</sub>
-- [skills](https://github.com/mikedelafuente/skills): My skills and pi modifications <sub>Python · 2026-11</sub>
-- [poc-util-rapidfire](https://github.com/mikedelafuente/poc-util-rapidfire): An autoclicker <sub>Go · 2026-08</sub>
-- [docs-notes](https://github.com/mikedelafuente/docs-notes): Notes <sub>2026-08</sub>
-- [archive](https://github.com/mikedelafuente/archive): Old projects, kept in one place <sub>C# · 2024-09</sub>
-- [util-csv2postgres](https://github.com/mikedelafuente/util-csv2postgres): Imports CSV files into PostgreSQL <sub>Python · 2023-12</sub>
-- [docs-sample-engineering-handbook](https://github.com/mikedelafuente/docs-sample-engineering-handbook): A sample engineering handbook <sub>JavaScript · 2022-08</sub>
-- [pihole-list](https://github.com/mikedelafuente/pihole-list): Block lists for Pi-hole <sub>2021-09</sub>
