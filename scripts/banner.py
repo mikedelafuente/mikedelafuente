@@ -17,7 +17,7 @@ INK, CREAM, RED, BLUE, YELLOW, PLY, WHITE = "#161616", "#f3ead9", "#cf3319", "#1
 # name: file, start in seconds, part of the frame to use (w:h:x:y)
 CLIP = {
  "coast": (V / "littoral/littoral-started-going.mp4", 43.6, "1080:1240:0:640"),
- "town": (R / "weekendproject-app/public/terrarium-loop.mp4", 0, None),
+ "town": (next(R.glob("*/public/terrarium-loop.mp4")), 0, None),
  "brick": (V / "brickbreak-2026-12-04/diwali-reel-wide.mp4", 9, "1330:900:200:90"),
  "wipe": (R / "poc-ml-wipeout-academy/progress/art-styles/neon-city.mp4", 1.5, "854:360:0:120"),
  "fish": (R / "poc-sim-x1/instagram/goldfish-reel-no-music.mp4", 3.6, "1080:1080:0:560"),
