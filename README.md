@@ -1,12 +1,32 @@
-# Hi, I'm Dela
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/shelf-still.jpg"><img src="motion/shelf.webp" width="100%" alt="Hi, I'm Dela. I build small worlds and let them run. A shelf of coloured doors slides open on a tiny town, a beach, a neon brick breaker, racing bikes and a goldfish."></picture>
 
-I make simulations, games, machine learning experiments and apps. The best of them are at [weekendproject.app](https://weekendproject.app).
+Simulations, games and creatures that learn to move, mostly made in Rust. Each one starts with a question. Pick a picture to watch what happened, or see the rest at **[weekendproject.app](https://weekendproject.app)**.
 
-My projects are below, newest first in each group. Most of the repos are private, so their links open only for me.
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://youtu.be/qWpIaqi1yF4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/coast-still.jpg"><img src="motion/coast.webp" width="100%" alt="The wild coast"></picture></a><br><b>What would people build if nobody told them how?</b><br><sub>The wild coast · <a href="https://youtu.be/qWpIaqi1yF4">Watch</a> · <a href="https://github.com/mikedelafuente/poc-sim-x4">Code</a></sub></td>
+<td width="33%" valign="top"><a href="https://youtu.be/rve9k6LjFhM"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/town-still.jpg"><img src="motion/town.webp" width="100%" alt="Terrarium Heights"></picture></a><br><b>What do a thousand tiny people do when nobody tells them where to go?</b><br><sub>Terrarium Heights · <a href="https://youtu.be/rve9k6LjFhM">Watch</a> · <a href="https://github.com/mikedelafuente/poc-sim-x3">Code</a></sub></td>
+<td width="33%" valign="top"><a href="https://youtu.be/xg-Yr7Gx4sU"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/brick-still.jpg"><img src="motion/brick.webp" width="100%" alt="Brickbreak"></picture></a><br><b>What if the wall dropped in time with the music?</b><br><sub>Brickbreak · <a href="https://youtu.be/xg-Yr7Gx4sU">Watch</a> · <a href="https://github.com/mikedelafuente/brickbreak">Code</a></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://www.instagram.com/p/Dg3eAd2CYn5/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/wipe-still.jpg"><img src="motion/wipe.webp" width="100%" alt="Wipeout Academy"></picture></a><br><b>Can dirt bikes learn to race if nobody tells them what a bike is?</b><br><sub>Wipeout Academy · <a href="https://www.instagram.com/p/Dg3eAd2CYn5/">Watch</a> · <a href="https://github.com/mikedelafuente/poc-ml-wipeout-academy">Code</a></sub></td>
+<td width="33%" valign="top"><a href="https://youtu.be/trR4HYz8BZU"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/fish-still.jpg"><img src="motion/fish.webp" width="100%" alt="Goldfish"></picture></a><br><b>How alive can a goldfish look when every ray of light is worked out?</b><br><sub>Goldfish · <a href="https://youtu.be/trR4HYz8BZU">Watch</a> · <a href="https://github.com/mikedelafuente/poc-sim-x1">Code</a></sub></td>
+<td width="33%" valign="top"><a href="https://youtu.be/IjG1vxHi_Xk"><img src="shots/poc-ml-mlton.jpg" width="100%" alt="MLTON"></a><br><b>Can a body with a blank mind learn to walk?</b><br><sub>MLTON · <a href="https://youtu.be/IjG1vxHi_Xk">Watch</a> · <a href="https://github.com/mikedelafuente/poc-ml-mlton">Code</a></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://youtu.be/ap_UuDYz5CA"><img src="shots/poc-sim-simulation-nation.jpg" width="100%" alt="Sand and silk"></a><br><b>What do a million simulated grains do when the beat drops?</b><br><sub>Sand and silk · <a href="https://youtu.be/ap_UuDYz5CA">Watch</a> · <a href="https://github.com/mikedelafuente/poc-sim-simulation-nation">Code</a></sub></td>
+<td width="33%" valign="top"><a href="https://youtu.be/bXDJ2n-J4Kk"><img src="shots/poc-sim-sonic-resonance.jpg" width="100%" alt="Chladni figures"></a><br><b>What does a musical note look like in sand?</b><br><sub>Chladni figures · <a href="https://youtu.be/bXDJ2n-J4Kk">Watch</a> · <a href="https://github.com/mikedelafuente/poc-sim-sonic-resonance">Code</a></sub></td>
+<td width="33%" valign="top"><a href="https://youtu.be/yVDDTTSeP3Y"><img src="shots/poc-sim-screenfx.jpg" width="100%" alt="Screensaver worlds"></a><br><b>What if a screensaver could hear the room?</b><br><sub>Screensaver worlds · <a href="https://youtu.be/yVDDTTSeP3Y">Watch</a> · <a href="https://github.com/mikedelafuente/poc-sim-screenfx">Code</a></sub></td>
+</tr>
+</table>
 
-[Simulations](#simulations) (8) · [Machine learning](#machine-learning) (4) · [Games](#games) (28) · [Apps](#apps) (5) · [Frameworks and engines](#frameworks-and-engines) (3)
+## The whole shelf
 
-## Simulations
+All 48 projects, newest first. Open a door. Most of the repos are private, so their links work only for me.
+
+<details>
+<summary><b>Simulations</b> (8)</summary>
+<br>
 
 <table>
 <tr>
@@ -22,11 +42,15 @@ My projects are below, newest first in each group. Most of the repos are private
 <tr>
 <td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-sim-swarm"><img src="shots/poc-sim-swarm.jpg" width="100%" alt="poc-sim-swarm"></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-swarm">poc-sim-swarm</a></b><br>A pixel world of water, caves and a mage<br><sub>Rust · 2026-11</sub></td>
 <td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-sim-screenfx"><img src="shots/poc-sim-screenfx.jpg" width="100%" alt="poc-sim-screenfx"></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-screenfx">poc-sim-screenfx</a></b><br>Interactive visual worlds that also run as a screensaver. Rust, wgpu, WGSL.<br><sub>Rust · 2026-11</sub></td>
-<td width="33%"></td>
+<td width="33%" valign="top"></td>
 </tr>
 </table>
 
-## Machine learning
+</details>
+
+<details>
+<summary><b>Machine learning</b> (4)</summary>
+<br>
 
 <table>
 <tr>
@@ -36,12 +60,16 @@ My projects are below, newest first in each group. Most of the repos are private
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-ml-hugo"><img src="shots/poc-ml-hugo.jpg" width="100%" alt="poc-ml-hugo"></a><br><b><a href="https://github.com/mikedelafuente/poc-ml-hugo">poc-ml-hugo</a></b><br>Hugo: prescripted moves, chosen by a learner<br><sub>Rust · 2026-12</sub></td>
-<td width="33%"></td>
-<td width="33%"></td>
+<td width="33%" valign="top"></td>
+<td width="33%" valign="top"></td>
 </tr>
 </table>
 
-## Games
+</details>
+
+<details>
+<summary><b>Games</b> (28)</summary>
+<br>
 
 <table>
 <tr>
@@ -81,8 +109,8 @@ My projects are below, newest first in each group. Most of the repos are private
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-game-jam-py-pew-pew"><img src="shots/poc-game-jam-py-pew-pew.jpg" width="100%" alt="poc-game-jam-py-pew-pew"></a><br><b><a href="https://github.com/mikedelafuente/poc-game-jam-py-pew-pew">poc-game-jam-py-pew-pew</a></b><br>Learning how to make games with PyGame - each sub-folder is its own game<br><sub>Python · 2024-04</sub></td>
-<td width="33%"></td>
-<td width="33%"></td>
+<td width="33%" valign="top"></td>
+<td width="33%" valign="top"></td>
 </tr>
 </table>
 
@@ -93,7 +121,11 @@ My projects are below, newest first in each group. Most of the repos are private
 - [poc-game-jam-unity-platformer-crash-course](https://github.com/mikedelafuente/poc-game-jam-unity-platformer-crash-course): A platformer from a Unity crash course <sub>C# · 2024-10</sub>
 - [poc-game-jam-gmplatformer](https://github.com/mikedelafuente/poc-game-jam-gmplatformer): Sample GameMaker Platformer <sub>Game Maker Language · 2024-10</sub>
 
-## Apps
+</details>
+
+<details>
+<summary><b>Apps</b> (5)</summary>
+<br>
 
 <table>
 <tr>
@@ -106,7 +138,11 @@ My projects are below, newest first in each group. Most of the repos are private
 - [poc-app-streamcast](https://github.com/mikedelafuente/poc-app-streamcast): Stream, record and clip from one app (planning) <sub>Makefile · 2026-12</sub>
 - [app-fieldbook-samples](https://github.com/mikedelafuente/app-fieldbook-samples): Sample documents and code for Field Book <sub>TypeScript · 2026-10</sub>
 
-## Frameworks and engines
+</details>
+
+<details>
+<summary><b>Frameworks and engines</b> (3)</summary>
+<br>
 
 <table>
 <tr>
@@ -115,3 +151,7 @@ My projects are below, newest first in each group. Most of the repos are private
 <td width="33%" valign="top"><a href="https://github.com/mikedelafuente/poc-fmwk-oberdare"><img src="shots/poc-fmwk-oberdare.jpg" width="100%" alt="poc-fmwk-oberdare"></a><br><b><a href="https://github.com/mikedelafuente/poc-fmwk-oberdare">poc-fmwk-oberdare</a></b><br>A small PHP web framework, built to learn how one works<br><sub>PHP · 2025-12</sub></td>
 </tr>
 </table>
+
+</details>
+
+<sub>People in these worlds move like real ones, thanks to the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu) (created with funding from NSF EIA-0196217) and [100STYLE](https://www.ianxmason.com/100style/) by Ian Mason, Sebastian Starke and Taku Komura ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed).</sub>

@@ -59,25 +59,44 @@ for r in repos:
     n = r["name"]; g = next((g for g, pre in GROUPS if any(n.startswith(p) for p in pre)), None)
     if not g: left_out.append(n); continue  # fits no group: not on the page
     groups[g].append({"n": n, "say": (SAY.get(n) or (r["description"] or "").strip()) + (" (fork)" if r["isFork"] else ""), "lang": (r["primaryLanguage"] or {}).get("name", ""), "when": last(n), "pic": None if r["isFork"] else thumb(n)})
-md = ["# Hi, I'm Dela", "", "I make simulations, games, machine learning experiments and apps. The best of them are at [weekendproject.app](https://weekendproject.app).", "",
-      "My projects are below, newest first in each group. Most of the repos are private, so their links open only for me.", "",
-      " · ".join(f"[{g}](#{g.lower().replace(' ', '-')}) ({len(v)})" for g, v in groups.items() if v), ""]
+YT = "https://youtu.be/"
+# question, repo, name, where to watch it, moving picture in motion/ (or None: use the still from shots/)
+FEATURED = [
+ ("What would people build if nobody told them how?", "poc-sim-x4", "The wild coast", YT + "qWpIaqi1yF4", "coast"),
+ ("What do a thousand tiny people do when nobody tells them where to go?", "poc-sim-x3", "Terrarium Heights", YT + "rve9k6LjFhM", "town"),
+ ("What if the wall dropped in time with the music?", "brickbreak", "Brickbreak", YT + "xg-Yr7Gx4sU", "brick"),
+ ("Can dirt bikes learn to race if nobody tells them what a bike is?", "poc-ml-wipeout-academy", "Wipeout Academy", "https://www.instagram.com/p/Dg3eAd2CYn5/", "wipe"),
+ ("How alive can a goldfish look when every ray of light is worked out?", "poc-sim-x1", "Goldfish", YT + "trR4HYz8BZU", "fish"),
+ ("Can a body with a blank mind learn to walk?", "poc-ml-mlton", "MLTON", YT + "IjG1vxHi_Xk", None),
+ ("What do a million simulated grains do when the beat drops?", "poc-sim-simulation-nation", "Sand and silk", YT + "ap_UuDYz5CA", None),
+ ("What does a musical note look like in sand?", "poc-sim-sonic-resonance", "Chladni figures", YT + "bXDJ2n-J4Kk", None),
+ ("What if a screensaver could hear the room?", "poc-sim-screenfx", "Screensaver worlds", YT + "yVDDTTSeP3Y", None),
+]
+def moving(name, alt, still="-still.jpg"):  # people who ask for less motion get a still picture
+    return (f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/{name}{still}">'
+            f'<img src="motion/{name}.webp" width="100%" alt="{esc(alt)}"></picture>')
+def rows(cells):
+    out = ["<table>"]
+    for i in range(0, len(cells), 3):
+        out += ["<tr>"] + [f'<td width="33%" valign="top">{c}</td>' for c in cells[i:i + 3] + [""] * (3 - len(cells[i:i + 3]))] + ["</tr>"]
+    return out + ["</table>", ""]
+md = [moving("shelf", "Hi, I'm Dela. I build small worlds and let them run. A shelf of coloured doors slides open on a tiny town, a beach, a neon brick breaker, racing bikes and a goldfish."), "",
+      "Simulations, games and creatures that learn to move, mostly made in Rust. Each one starts with a question. "
+      "Pick a picture to watch what happened, or see the rest at **[weekendproject.app](https://weekendproject.app)**.", ""]
+md += rows([f'<a href="{w}">' + (moving(m, name) if m else f'<img src="shots/{n}.jpg" width="100%" alt="{esc(name)}">') +
+            f'</a><br><b>{esc(q)}</b><br><sub>{name} · <a href="{w}">Watch</a> · <a href="https://github.com/{USER}/{n}">Code</a></sub>' for q, n, name, w, m in FEATURED])
+md += ["## The whole shelf", "", f"All {sum(map(len, groups.values()))} projects, newest first. Open a door. Most of the repos are private, so their links work only for me.", ""]
 for g, v in groups.items():
     if not v: continue
     v.sort(key=lambda p: p["when"], reverse=True); pics = [p for p in v if p["pic"]]; rest = [p for p in v if not p["pic"]]
-    md += [f"## {g}", ""]
-    if pics:
-        md.append("<table>")
-        for i in range(0, len(pics), 3):
-            md.append("<tr>")
-            for p in pics[i:i + 3]:
-                u = f"https://github.com/{USER}/{p['n']}"; small = " · ".join(x for x in (p["lang"], p["when"]) if x)
-                md.append(f'<td width="33%" valign="top"><a href="{u}"><img src="{p["pic"]}" width="100%" alt="{esc(p["n"])}"></a><br><b><a href="{u}">{p["n"]}</a></b><br>{esc(p["say"])}<br><sub>{small}</sub></td>')
-            md += ['<td width="33%"></td>'] * (3 - len(pics[i:i + 3]))
-            md.append("</tr>")
-        md += ["</table>", ""]
-    if rest:
-        md += [f"- [{p['n']}](https://github.com/{USER}/{p['n']}){': ' + p['say'] if p['say'] else ''} <sub>{' · '.join(x for x in (p['lang'], p['when']) if x)}</sub>" for p in rest] + [""]
+    md += [f"<details>", f"<summary><b>{g}</b> ({len(v)})</summary>", "<br>", ""]
+    def small(p): return " · ".join(x for x in (p["lang"], p["when"]) if x)
+    def link(p): return f'<a href="https://github.com/{USER}/{p["n"]}">'
+    if pics: md += rows([f'{link(p)}<img src="{p["pic"]}" width="100%" alt="{esc(p["n"])}"></a><br><b>{link(p)}{p["n"]}</a></b><br>{esc(p["say"])}<br><sub>{small(p)}</sub>' for p in pics])
+    if rest: md += [f"- [{p['n']}](https://github.com/{USER}/{p['n']}): {p['say']} <sub>{small(p)}</sub>" for p in rest] + [""]
+    md += ["</details>", ""]
+md += ["<sub>People in these worlds move like real ones, thanks to the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu) (created with funding from NSF EIA-0196217) and "
+       "[100STYLE](https://www.ianxmason.com/100style/) by Ian Mason, Sebastian Starke and Taku Komura ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed).</sub>", ""]
 (OUT / "README.md").write_text("\n".join(md), encoding="utf-8")
 print(sum(map(len, groups.values())), "projects,", sum(bool(p["pic"]) for v in groups.values() for p in v), "with pictures")
 print("no text:", [p["n"] for v in groups.values() for p in v if not p["say"]])
