@@ -22,27 +22,27 @@ Simulations, games and creatures that learn to move, mostly made in Rust. Each o
 
 ## The whole shelf
 
-All 39 projects, newest first. Open a door. Most of the repos are private, so their links work only for me.
+All 40 projects, newest first. Open a door. Most of the repos are private, so their links work only for me.
 
 <details>
-<summary><b>Simulations</b> (8)</summary>
+<summary><b>Simulations</b> (9)</summary>
 <br>
 
 <table>
 <tr>
+<td width="33%" valign="top"><a href="https://raw.githubusercontent.com/mikedelafuente/mikedelafuente/main/motion/poc-sim-x6.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shots/poc-sim-x6.jpg"><img src="motion/small/poc-sim-x6.webp" width="100%" alt="Windowbox"></picture></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-x6">Windowbox</a></b><br>A room behind the laptop's screen that shifts as the webcam follows your head<br><sub>poc-sim-x6 · Rust · 2026-12</sub></td>
 <td width="33%" valign="top"><a href="https://raw.githubusercontent.com/mikedelafuente/mikedelafuente/main/motion/poc-sim-x4.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shots/poc-sim-x4.jpg"><img src="motion/small/poc-sim-x4.webp" width="100%" alt="The wild coast"></picture></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-x4">The wild coast</a></b><br>People wash ashore on an empty coast and work out how to live there<br><sub>poc-sim-x4 · Rust · 2026-12</sub></td>
 <td width="33%" valign="top"><a href="https://raw.githubusercontent.com/mikedelafuente/mikedelafuente/main/motion/poc-sim-x3.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shots/poc-sim-x3.jpg"><img src="motion/small/poc-sim-x3.webp" width="100%" alt="Terrarium Heights"></picture></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-x3">Terrarium Heights</a></b><br>A miniature city of cars and people on a tabletop<br><sub>poc-sim-x3 · Rust · 2026-12</sub></td>
-<td width="33%" valign="top"><a href="https://raw.githubusercontent.com/mikedelafuente/mikedelafuente/main/motion/poc-sim-x2.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shots/poc-sim-x2.jpg"><img src="motion/small/poc-sim-x2.webp" width="100%" alt="Robot hands"></picture></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-x2">Robot hands</a></b><br>Your hands, seen by a webcam, turn a Jenga tower or drive two robot arms<br><sub>poc-sim-x2 · Rust · 2026-12</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="https://raw.githubusercontent.com/mikedelafuente/mikedelafuente/main/motion/poc-sim-x2.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shots/poc-sim-x2.jpg"><img src="motion/small/poc-sim-x2.webp" width="100%" alt="Robot hands"></picture></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-x2">Robot hands</a></b><br>Your hands, seen by a webcam, turn a Jenga tower or drive two robot arms<br><sub>poc-sim-x2 · Rust · 2026-12</sub></td>
 <td width="33%" valign="top"><a href="https://raw.githubusercontent.com/mikedelafuente/mikedelafuente/main/motion/poc-sim-x1.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shots/poc-sim-x1.jpg"><img src="motion/small/poc-sim-x1.webp" width="100%" alt="Goldfish"></picture></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-x1">Goldfish</a></b><br>A fish, a glass bowl and a drop of ink, ray traced as it happens<br><sub>poc-sim-x1 · Rust · 2026-12</sub></td>
 <td width="33%" valign="top"><a href="https://raw.githubusercontent.com/mikedelafuente/mikedelafuente/main/motion/poc-sim-simulation-nation.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shots/poc-sim-simulation-nation.jpg"><img src="motion/small/poc-sim-simulation-nation.webp" width="100%" alt="Sand and silk"></picture></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-simulation-nation">Sand and silk</a></b><br>Real simulations moving to music, made into videos<br><sub>poc-sim-simulation-nation · Rust · 2026-12</sub></td>
-<td width="33%" valign="top"><a href="https://raw.githubusercontent.com/mikedelafuente/mikedelafuente/main/motion/poc-sim-sonic-resonance.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shots/poc-sim-sonic-resonance.jpg"><img src="motion/small/poc-sim-sonic-resonance.webp" width="100%" alt="Chladni figures"></picture></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-sonic-resonance">Chladni figures</a></b><br>Sand on a vibrating plate draws a picture of each note<br><sub>poc-sim-sonic-resonance · Rust · 2026-12</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="https://raw.githubusercontent.com/mikedelafuente/mikedelafuente/main/motion/poc-sim-sonic-resonance.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shots/poc-sim-sonic-resonance.jpg"><img src="motion/small/poc-sim-sonic-resonance.webp" width="100%" alt="Chladni figures"></picture></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-sonic-resonance">Chladni figures</a></b><br>Sand on a vibrating plate draws a picture of each note<br><sub>poc-sim-sonic-resonance · Rust · 2026-12</sub></td>
 <td width="33%" valign="top"><a href="https://raw.githubusercontent.com/mikedelafuente/mikedelafuente/main/motion/poc-sim-swarm.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shots/poc-sim-swarm.jpg"><img src="motion/small/poc-sim-swarm.webp" width="100%" alt="Swarm"></picture></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-swarm">Swarm</a></b><br>A pixel world of water, caves and a mage<br><sub>poc-sim-swarm · Rust · 2026-11</sub></td>
 <td width="33%" valign="top"><a href="https://raw.githubusercontent.com/mikedelafuente/mikedelafuente/main/motion/poc-sim-screenfx.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shots/poc-sim-screenfx.jpg"><img src="motion/small/poc-sim-screenfx.webp" width="100%" alt="Screensaver worlds"></picture></a><br><b><a href="https://github.com/mikedelafuente/poc-sim-screenfx">Screensaver worlds</a></b><br>Interactive visual worlds that also run as a screensaver<br><sub>poc-sim-screenfx · Rust · 2026-11</sub></td>
-<td width="33%" valign="top"></td>
 </tr>
 </table>
 
