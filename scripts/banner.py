@@ -40,9 +40,11 @@ def wrap(d, text, f, width):
         else: lines.append(cur); cur = word
     return lines + [cur]
 
-def door(w, h, colour, ink, text, left):
-    im = Image.new("RGB", (w, h), colour); d = ImageDraw.Draw(im); f = font(900, 31 if w < 500 else 46); y = 20
-    for l in wrap(d, text, f, w - 44): d.text((22, y), l, font=f, fill=ink); y += f.size * 1.08
+def door(w, h, colour, ink, title, text, left):
+    im = Image.new("RGB", (w, h), colour); d = ImageDraw.Draw(im); y = 18; wide = w > 500
+    for t, f in ((title, font(900, 52 if wide else 33)), (text, font(600, 31 if wide else 22))):
+        for l in wrap(d, t, f, min(w - 44, 520)): d.text((22, y), l, font=f, fill=ink); y += f.size * 1.14
+        y += 6
     r = 15; x = w - 22 - r if left else 22 + r
     d.ellipse((x - r, h - 22 - 2 * r, x + r, h - 22), fill="#0d0b0a"); return im
 
@@ -50,11 +52,11 @@ def ease(t): t = max(0, min(1, t)); return t * t * (3 - 2 * t)
 
 def hero():
     W, H, secs = 1200, 600, 7.5; n = int(secs * FPS)
-    cells = [("town", (500, 10, 690, 285), RED, "#fff", "What do a thousand tiny people do when nobody tells them where to go?", False),
-             ("coast", (10, 305, 230, 285), BLUE, "#fff", "What would people build if nobody told them how?", True),
-             ("brick", (250, 305, 340, 285), YELLOW, INK, "What if the wall dropped in time with the music?", False),
-             ("wipe", (600, 305, 300, 285), PLY, INK, "Can dirt bikes learn to race?", True),
-             ("fish", (910, 305, 280, 285), WHITE, INK, "How alive can a goldfish look?", False)]
+    cells = [("town", (500, 10, 690, 285), RED, "#fff", "Terrarium Heights", "A miniature town on a tabletop, with about a thousand people going about their day", False),
+             ("coast", (10, 305, 230, 285), BLUE, "#fff", "The wild coast", "People washed ashore, working out how to live there", True),
+             ("brick", (250, 305, 340, 285), YELLOW, INK, "Brickbreak", "A neon brick breaker where the wall drops in time with the music", False),
+             ("wipe", (600, 305, 300, 285), PLY, INK, "Wipeout Academy", "Dirt bike racers that start with random brains", True),
+             ("fish", (910, 305, 280, 285), WHITE, INK, "Goldfish", "A fish in a glass bowl, ray traced as it happens", False)]
     base = Image.new("RGB", (W, H), INK); d = ImageDraw.Draw(base); d.rectangle((10, 10, 489, 294), fill=CREAM)
     big = font(900, 92); d.text((30, 14), "Hi, I’m", font=big, fill=INK); d.text((30, 98), "Dela.", font=big, fill=RED)
     d.text((33, 214), "I build small worlds", font=font(600, 27), fill=INK); d.text((33, 246), "and let them run.", font=font(600, 27), fill=INK)
