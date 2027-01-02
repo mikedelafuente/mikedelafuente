@@ -22,7 +22,7 @@ Simulations, games and creatures that learn to move, mostly made in Rust. Pick a
 
 ## The whole shelf
 
-All 43 projects, newest first. Open a door. Most of the repos are private, so their links work only for me.
+All 43 projects, newest first. Open a door. The repos are private, so their links work only for me.
 
 <details>
 <summary><b>Simulations</b> (10)</summary>

@@ -20,7 +20,7 @@ FEATURED = ["poc-sim-x4", "poc-sim-x3", "brickbreak", "poc-ml-wipeout-academy", 
             "poc-sim-simulation-nation", "poc-sim-sonic-resonance", "poc-sim-screenfx"]
 QUERY = """query($endCursor: String) { viewer { repositories(first: 50, after: $endCursor, ownerAffiliations: OWNER) {
   pageInfo { hasNextPage endCursor }
-  nodes { name isFork primaryLanguage { name }
+  nodes { name isFork isPrivate primaryLanguage { name }
     showcase: object(expression: "HEAD:.showcase") { ... on Tree { entries { name oid object { ... on Blob { byteSize text } } } } }
     readme: object(expression: "HEAD:README.md") { ... on Blob { text } }
     defaultBranchRef { target { ... on Commit { history(first: 30) { nodes { committedDate messageHeadline } } } } } } } } }"""
@@ -47,7 +47,7 @@ def project(r, problems):
     for k in set(t) - {"title", "group", "summary", "watch", "demo", "question"}: problems.append(f"{name}: project.toml has an unknown line, {k}")
     ref = r["defaultBranchRef"]["target"]["history"]["nodes"]
     when = next((c["committedDate"] for c in ref if not DRESSING.search(c["messageHeadline"])), ref[-1]["committedDate"])
-    return {**t, "name": name, "lang": (r["primaryLanguage"] or {}).get("name", ""), "when": when, "fork": r["isFork"], "files": files,
+    return {**t, "name": name, "lang": (r["primaryLanguage"] or {}).get("name", ""), "when": when, "fork": r["isFork"], "private": r["isPrivate"], "files": files,
             "readme": (r.get("readme") or {}).get("text") or ""}
 
 def fetch(p, file, dest, size, most):
@@ -111,7 +111,9 @@ def main():
           "Pick a picture to see it larger, or see the rest at **[weekendproject.app](https://weekendproject.app)**.", ""]
     md += rows([f'{picture(p)}<br><b>{esc(p["title"])}</b><br>{esc(p["summary"])}<br><sub>'
                 f'<a href="{esc(p["watch"])}">Watch</a> · <a href="{url(p)}">Code</a></sub>' for p in featured])
-    md += ["## The whole shelf", "", f"All {len(projects)} projects, newest first. Open a door. Most of the repos are private, so their links work only for me.", ""]
+    shut = sum(p["private"] for p in projects)
+    private = f" {'The' if shut == len(projects) else f'{shut} of the'} repos are private, so their links work only for me." if shut else ""
+    md += ["## The whole shelf", "", f"All {len(projects)} projects, newest first. Open a door.{private}", ""]
     for g, heading in GROUPS.items():
         v = sorted((p for p in projects if p["group"] == g), key=lambda p: p["when"], reverse=True)
         if not v: continue
