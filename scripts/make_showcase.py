@@ -2,7 +2,7 @@
 """Write a project's .showcase folder, to the rules in SHOWCASE.md (needs Pillow, and ffmpeg for --video).
 
     python3 scripts/make_showcase.py REPO_FOLDER --title T --group game --summary S --picture shot.png
-        [--question Q --watch URL] [--video clip.mp4 --start 12 --seconds 3.5 --crop W:H:X:Y]
+        [--watch URL] [--video clip.mp4 --start 12 --seconds 3.5 --crop W:H:X:Y]
 
 It only writes the files that its options ask for. It commits nothing.
 To record the video from the project itself, see record_demo.py.
@@ -40,14 +40,14 @@ def motion(src, start, crop, out, seconds=3.5, fps=12, x=8):  # the end fades in
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("repo", type=Path); p.add_argument("--group", choices=GROUPS)
-    for o in ("title", "summary", "question", "watch", "picture", "video", "crop"): p.add_argument("--" + o)
+    for o in ("title", "summary", "watch", "picture", "video", "crop"): p.add_argument("--" + o)
     p.add_argument("--start", type=float, default=0); p.add_argument("--seconds", type=float, default=3.5); a = p.parse_args()
     d = a.repo / ".showcase"; d.mkdir(exist_ok=True)
     if a.title or a.group or a.summary:
         if not (a.title and a.group and a.summary): p.error("--title, --group and --summary go together")
         lines = ["# This file puts the project on my GitHub profile page. Delete it to take the project off.",
                  "# The rules are in SHOWCASE.md in https://github.com/mikedelafuente/mikedelafuente", ""]
-        lines += [f"{k} = {json.dumps(getattr(a, k), ensure_ascii=False)}" for k in ("title", "group", "summary", "question", "watch") if getattr(a, k)]
+        lines += [f"{k} = {json.dumps(getattr(a, k), ensure_ascii=False)}" for k in ("title", "group", "summary", "watch") if getattr(a, k)]
         (d / "project.toml").write_text("\n".join(lines) + "\n", encoding="utf-8")
     if a.picture: thumbnail(a.picture, d / "thumbnail.jpg")
     if a.video: motion(a.video, a.start, a.crop, d / "motion.webp", a.seconds)

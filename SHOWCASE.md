@@ -16,7 +16,6 @@ These are the only rules for how a repo describes itself. Every repo follows the
 title = "Goldfish"
 group = "simulation"
 summary = "A fish, a glass bowl and a drop of ink, ray traced as it happens"
-question = "How alive can a goldfish look when every ray of light is worked out?"
 watch = "https://youtu.be/trR4HYz8BZU"
 
 [demo]
@@ -29,7 +28,7 @@ crop = "900:562:510:259"
 - **`title`** (needed): the project's name, as a person would say it.
 - **`group`** (needed): `simulation`, `machine-learning`, `game`, `app` or `framework`. A new group is added to `GROUPS` in `scripts/build.py` first.
 - **`summary`** (needed): one plain line, under about 80 characters, with no full stop. Say what it is. Claim nothing the project doesn't do yet.
-- **`question`** and **`watch`** (optional, and only needed to be featured): the question the project set out to answer, and a public video of it.
+- **`watch`** (optional, and only needed to be featured): a public video of it. Some files still have a `question` line from before; nothing shows it.
 - **`[demo]`** (optional): how `scripts/record_demo.py` makes the loop from `make demo`. `size` is the size of the window (1280x800 if left out), `start` is how many seconds in the loop begins (3), `seconds` is how long it is (3.5; a demo that repeats itself loops best at a multiple of its own length), `crop` is the part to keep, as width:height:left:top (all of it), and `make` is a list of anything more to tell `make`, like `["ARGS=--windowed"]`.
 
 ## `thumbnail.jpg`

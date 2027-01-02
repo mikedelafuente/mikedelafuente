@@ -15,7 +15,7 @@ OUT = Path(__file__).resolve().parent.parent
 GROUPS = {"simulation": "Simulations", "machine-learning": "Machine learning", "game": "Games", "app": "Apps", "framework": "Frameworks and engines"}
 THUMB, THUMB_MAX, MOTION, MOTION_MAX = (800, 500), 200_000, (800, 500), 2_000_000
 SMALL = (400, 250)  # the page shows a loop at this size, so that it loads quickly; a click opens the full one
-# The big tiles at the top, in this order. Each needs a question and a watch link in its project.toml.
+# The big tiles at the top, in this order. Each needs a watch link in its project.toml.
 FEATURED = ["poc-sim-x4", "poc-sim-x3", "brickbreak", "poc-ml-wipeout-academy", "poc-sim-x1", "poc-ml-mlton",
             "poc-sim-simulation-nation", "poc-sim-sonic-resonance", "poc-sim-screenfx"]
 QUERY = """query($endCursor: String) { viewer { repositories(first: 50, after: $endCursor, ownerAffiliations: OWNER) {
@@ -25,7 +25,7 @@ QUERY = """query($endCursor: String) { viewer { repositories(first: 50, after: $
     readme: object(expression: "HEAD:README.md") { ... on Blob { text } }
     defaultBranchRef { target { ... on Commit { history(first: 30) { nodes { committedDate messageHeadline } } } } } } } } }"""
 # commits that only dress a repo up don't count as work on the project
-DRESSING = re.compile(r"screenshot to the README|\.showcase|/showcase-", re.I)
+DRESSING = re.compile(r"screenshot to the README|README up to date|/readme-up-to-date|\.showcase|/showcase", re.I)
 
 def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
 
@@ -44,7 +44,7 @@ def project(r, problems):
     bad = [k for k in ("title", "group", "summary") if not isinstance(t.get(k), str) or not t[k].strip()]
     if not bad and t["group"] not in GROUPS: bad = [f"group (use one of {', '.join(GROUPS)})"]
     if bad: problems.append(f"{name}: project.toml needs " + ", ".join(bad)); return None
-    for k in set(t) - {"title", "group", "summary", "question", "watch", "demo"}: problems.append(f"{name}: project.toml has an unknown line, {k}")
+    for k in set(t) - {"title", "group", "summary", "watch", "demo", "question"}: problems.append(f"{name}: project.toml has an unknown line, {k}")
     ref = r["defaultBranchRef"]["target"]["history"]["nodes"]
     when = next((c["committedDate"] for c in ref if not DRESSING.search(c["messageHeadline"])), ref[-1]["committedDate"])
     return {**t, "name": name, "lang": (r["primaryLanguage"] or {}).get("name", ""), "when": when, "fork": r["isFork"], "files": files,
@@ -101,15 +101,15 @@ def main():
     by_name = {p["name"]: p for p in projects}; featured = []
     for n in FEATURED:
         p = by_name.get(n)
-        if p and p.get("question") and p.get("watch") and p.get("thumbnail.jpg"): featured.append(p)
-        else: problems.append(f"{n}: featured, but it has not opted in or lacks a question, a watch link or a thumbnail")
+        if p and p.get("watch") and p.get("thumbnail.jpg"): featured.append(p)
+        else: problems.append(f"{n}: featured, but it has not opted in or lacks a watch link or a thumbnail")
     url = lambda p: f"https://github.com/{USER}/{p['name']}"
     md = ['<picture><source media="(prefers-reduced-motion: reduce)" srcset="banner/shelf-still.jpg"><img src="banner/shelf.webp" width="100%" alt="'
           "Hi, I'm Dela. I build small worlds and let them run. A shelf of coloured doors slides open on a tiny town, a beach, a neon brick breaker, racing bikes and a goldfish."
           '"></picture>', "",
-          "Simulations, games and creatures that learn to move, mostly made in Rust. Each one starts with a question. "
+          "Simulations, games and creatures that learn to move, mostly made in Rust. "
           "Pick a picture to see it larger, or see the rest at **[weekendproject.app](https://weekendproject.app)**.", ""]
-    md += rows([f'{picture(p)}<br><b>{esc(p["question"])}</b><br><sub>{esc(p["title"])} · '
+    md += rows([f'{picture(p)}<br><b>{esc(p["title"])}</b><br>{esc(p["summary"])}<br><sub>'
                 f'<a href="{esc(p["watch"])}">Watch</a> · <a href="{url(p)}">Code</a></sub>' for p in featured])
     md += ["## The whole shelf", "", f"All {len(projects)} projects, newest first. Open a door. Most of the repos are private, so their links work only for me.", ""]
     for g, heading in GROUPS.items():

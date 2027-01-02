@@ -27,7 +27,7 @@ Make its `.showcase` folder by the rules in SHOWCASE.md. If it has no `make demo
 
 A refresh leaves these alone. Change them only when I ask.
 
-- `FEATURED` in `scripts/build.py` lists the repos in the big tiles, in order. Each needs a `question` and a public `watch` link in its own `project.toml`.
+- `FEATURED` in `scripts/build.py` lists the repos in the big tiles, in order. Each needs a public `watch` link in its own `project.toml`.
 - `scripts/banner.py` makes `banner/` from videos on my computer. The top of the file says how to run it. Keep it under 4 MB.
 - Keep the motion capture credit at the bottom of the page. The license of 100STYLE requires it.
 
